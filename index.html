@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EXP Calculator</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .c {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 12px;
+      width: 340px;
+    }
+    input {
+      width: 100%;
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #4caf50;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .o {
+      margin-top: 15px;
+      font-size: 14px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="c">
+    <h2>EXP Calculator</h2>
+
+    <input id="l" type="number" placeholder="Current Level" />
+    <input id="c" type="number" placeholder="Current EXP in level" />
+    <input id="t" type="number" placeholder="Target Level" />
+
+    <button onclick="calc()">Calculate</button>
+
+    <div class="o" id="o"></div>
+  </div>
+
+  <script>
+    function f(n) {
+      return 206*n*n + 206*n + 88;
+    }
+
+    function calc() {
+      let l = +document.getElementById("l").value;
+      let c = +document.getElementById("c").value;
+      let t = +document.getElementById("t").value;
+      let o = document.getElementById("o");
+
+      if (l >= t) {
+        o.innerHTML = "Target level must be higher";
+        return;
+      }
+
+      let total = 0;
+      let breakdown = "";
+
+      for (let i = l; i < t; i++) {
+        let req = f(i);
+
+        if (i === l) {
+          req -= c; // subtract current exp
+        }
+
+        total += req;
+        breakdown += `Level ${i} → ${i+1}: ${req} EXP<br>`;
+      }
+
+      o.innerHTML = `
+        <b>Total EXP Needed:</b> ${total}<br><br>
+        <b>Breakdown:</b><br>${breakdown}
+      `;
+    }
+  </script>
+</body>
+</html>
